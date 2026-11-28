@@ -1,29 +1,29 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export type BadgeVariant = "default" | "primary" | "pending" | "outline";
+export type BadgeVariant = "neutral" | "pending" | "confirmed" | "cancelled";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
 }
 
 const badgeVariants: Record<BadgeVariant, string> = {
-  default: "bg-[#F5F6F0] text-[#1B4D3E] border-[#E5E7EB]",
-  primary: "bg-[#1B4D3E] text-white border-[#1B4D3E]",
-  pending: "bg-[#C2783B]/15 text-[#C2783B] border-[#C2783B]/40",
-  outline: "bg-white text-[#6B7280] border-[#E5E7EB]",
+  neutral: "bg-[#F2ECE4] text-[#231F1C] border-[#E6DDD3]",
+  pending: "bg-[#FDF3E7] text-[#9A581B] border-[#F3D7B6]",
+  confirmed: "bg-[#EAF4EC] text-[#2E6F40] border-[#C5E1CD]",
+  cancelled: "bg-[#FBEAEA] text-[#A83232] border-[#F2C6C6]",
 };
 
 export function Badge({
   className,
-  variant = "default",
+  variant = "neutral",
   children,
   ...props
 }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border px-3 py-1 text-sm font-semibold",
+        "inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium",
         badgeVariants[variant],
         className
       )}

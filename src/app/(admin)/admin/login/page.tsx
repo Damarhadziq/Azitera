@@ -13,10 +13,10 @@ import { Input } from "@/components/ui/Input";
 export default function AdminLoginPage() {
   return (
     <div className="max-w-md mx-auto flex flex-col gap-4">
-      <Badge variant="default" className="w-fit">
+      <Badge variant="neutral" className="w-fit">
         Route: /admin/login
       </Badge>
-      <Card>
+      <Card variant="surface">
         <CardHeader>
           <CardTitle>Masuk Panel Terapis Azitera</CardTitle>
           <CardDescription>
@@ -31,7 +31,7 @@ export default function AdminLoginPage() {
             placeholder="Masukkan PIN Admin"
           />
           <Link href="/admin">
-            <Button variant="primary" fullWidth>
+            <Button variant="primary" fullWidth withArrow>
               Masuk ke Dashboard
             </Button>
           </Link>

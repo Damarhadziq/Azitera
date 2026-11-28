@@ -1,31 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #1B4D3E;
-  --secondary-surface: #F5F6F0;
-  --surface: #FFFFFF;
-  --border-subtle: #E5E7EB;
-  --text-secondary: #6B7280;
-  --accent-pending: #C2783B;
-  --foreground: #111827;
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #F2ECE4;
+  --primary: #8C6D4F;
+  --primary-hover: #73573D;
+  --text-primary: #231F1C;
+  --text-secondary: #6B625B;
+  --border-subtle: #E6DDD3;
+  --skeleton-base: #EFE9E0;
+
+  /* Semantic Status Colors */
+  --status-success-text: #2E6F40;
+  --status-success-bg: #EAF4EC;
+  --status-success-border: #C5E1CD;
+
+  --status-warning-text: #9A581B;
+  --status-warning-bg: #FDF3E7;
+  --status-warning-border: #F3D7B6;
+
+  --status-danger-text: #A83232;
+  --status-danger-bg: #FBEAEA;
+  --status-danger-border: #F2C6C6;
 }
 
 @theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-secondary: var(--bg-secondary);
   --color-primary: var(--primary);
-  --color-secondary-surface: var(--secondary-surface);
-  --color-surface: var(--surface);
-  --color-border-subtle: var(--border-subtle);
+  --color-primary-hover: var(--primary-hover);
+  --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
-  --color-accent: var(--accent-pending);
-  --color-background: var(--surface);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-border-subtle: var(--border-subtle);
+  --color-skeleton: var(--skeleton-base);
+
+  --color-status-success-text: var(--status-success-text);
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-border: var(--status-success-border);
+
+  --color-status-warning-text: var(--status-warning-text);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-border: var(--status-warning-border);
+
+  --color-status-danger-text: var(--status-danger-text);
+  --color-status-danger-bg: var(--status-danger-bg);
+  --color-status-danger-border: var(--status-danger-border);
+
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 body {
-  background-color: var(--surface);
-  color: var(--foreground);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
 }

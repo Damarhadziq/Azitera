@@ -15,11 +15,11 @@ export default function BookingStatusPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <Badge variant="default">Route: /book/status</Badge>
-        <Badge variant="primary">Cek Tiket</Badge>
+        <Badge variant="neutral">Route: /book/status</Badge>
+        <Badge variant="confirmed">Cek Tiket</Badge>
       </div>
 
-      <Card>
+      <Card variant="surface">
         <CardHeader>
           <CardTitle>Cek Status & Tiket Booking</CardTitle>
           <CardDescription>
@@ -32,17 +32,17 @@ export default function BookingStatusPage() {
             label="Kode Booking / Nomor WhatsApp"
             placeholder="Contoh: AZT-261128-01"
           />
-          <Button variant="primary" fullWidth>
+          <Button variant="primary" fullWidth withArrow>
             Cari Pesanan
           </Button>
         </CardContent>
       </Card>
 
-      <Card>
+      <Card variant="surface">
         <CardHeader>
           <CardTitle>Preview Komponen Skeleton Loading</CardTitle>
           <CardDescription>
-            Warna #F5F6F0 dengan animate-pulse saat memuat status tiket.
+            Warna #EFE9E0 (Warm Sand) dengan animate-pulse saat memuat tiket.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2.5">

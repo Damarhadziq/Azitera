@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
+import { Textarea } from "@/components/ui/Textarea";
 import { formatRupiah } from "@/lib/formatters";
 import { MOCK_SERVICES } from "@/services/booking.service";
 
@@ -16,11 +17,11 @@ export default function BookPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <Badge variant="default">Route: /book</Badge>
+        <Badge variant="neutral">Route: /book</Badge>
         <Badge variant="pending">Placeholder Alur Booking</Badge>
       </div>
 
-      <Card>
+      <Card variant="surface">
         <CardHeader>
           <CardTitle>Pemesanan Jadwal & Skrining Bekam</CardTitle>
           <CardDescription>
@@ -30,21 +31,21 @@ export default function BookPage() {
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <p className="font-semibold text-[#1B4D3E]">
-              Contoh Data Layanan (Mock Service):
+            <p className="text-sm font-semibold text-[#231F1C]">
+              Daftar Layanan Tersedia:
             </p>
             {MOCK_SERVICES.map((service) => (
               <div
                 key={service.id}
-                className="rounded-lg border border-[#E5E7EB] bg-[#F5F6F0] p-3 flex items-center justify-between"
+                className="rounded-xl border border-[#E6DDD3] bg-[#F2ECE4] p-3.5 flex items-center justify-between gap-2"
               >
                 <div>
-                  <p className="font-semibold text-[#111827]">{service.name}</p>
-                  <p className="text-sm text-[#6B7280]">
+                  <p className="font-semibold text-[#231F1C]">{service.name}</p>
+                  <p className="text-sm text-[#6B625B]">
                     {service.durationMinutes} menit • Kategori: {service.category}
                   </p>
                 </div>
-                <span className="font-bold text-[#1B4D3E]">
+                <span className="font-bold text-[#8C6D4F] shrink-0">
                   {formatRupiah(service.price)}
                 </span>
               </div>
@@ -52,14 +53,20 @@ export default function BookPage() {
           </div>
 
           <Input
-            label="Nama Lengkap Pasien (Contoh Komponen Input)"
+            label="Nama Lengkap Pasien"
             placeholder="Masukkan nama sesuai KTP"
             helperText="Tinggi input 48px (h-12) dengan teks minimal 16px"
           />
 
-          <div className="flex flex-col gap-2 pt-2">
-            <Button variant="primary" fullWidth>
-              Lanjutkan Pemesanan (Placeholder)
+          <Textarea
+            label="Keluhan Utama"
+            placeholder="Ceritakan keluhan yang dirasakan..."
+            rows={3}
+          />
+
+          <div className="flex flex-col gap-2.5 pt-2">
+            <Button variant="primary" fullWidth withArrow>
+              Lanjutkan Pemesanan
             </Button>
             <Link href="/book/status">
               <Button variant="secondary" fullWidth>

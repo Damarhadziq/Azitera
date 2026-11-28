@@ -13,13 +13,13 @@ export default function AdminSchedulePage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-[#1B4D3E]">
+        <h1 className="text-2xl font-bold text-[#231F1C]">
           Kelola Slot Jam & Hari Libur
         </h1>
-        <Badge variant="default">Route: /admin/schedule</Badge>
+        <Badge variant="neutral">Route: /admin/schedule</Badge>
       </div>
 
-      <Card>
+      <Card variant="surface">
         <CardHeader>
           <CardTitle>Pengaturan Buka / Tutup Slot</CardTitle>
           <CardDescription>
@@ -31,13 +31,13 @@ export default function AdminSchedulePage() {
           {MOCK_BLOCKED_SLOTS.map((slot) => (
             <div
               key={slot.id}
-              className="rounded-lg border border-[#E5E7EB] bg-[#F5F6F0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="rounded-xl border border-[#E6DDD3] bg-[#F2ECE4] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div>
-                <p className="font-bold text-[#1B4D3E]">
+                <p className="font-bold text-[#231F1C]">
                   Tanggal: {slot.date} • Jam: {slot.timeSlot ?? "Seharian"}
                 </p>
-                <p className="text-base text-[#6B7280]">Alasan: {slot.reason}</p>
+                <p className="text-base text-[#6B625B]">Alasan: {slot.reason}</p>
               </div>
               <Button variant="outline">Buka Kembali Slot</Button>
             </div>

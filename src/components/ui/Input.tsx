@@ -17,7 +17,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-base font-semibold text-[#111827]"
+            className="text-sm font-medium text-[#231F1C]"
           >
             {label}
           </label>
@@ -26,17 +26,18 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           id={inputId}
           ref={ref}
           className={cn(
-            "h-12 w-full rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-base text-[#111827] placeholder:text-[#6B7280] focus:border-[#1B4D3E] focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]/20 disabled:bg-[#F5F6F0] disabled:cursor-not-allowed",
-            error && "border-[#C2783B] focus:border-[#C2783B] focus:ring-[#C2783B]/20",
+            "h-12 w-full rounded-xl border border-[#E6DDD3] bg-[#FFFFFF] px-4 text-base text-[#231F1C] placeholder:text-[#6B625B] transition-colors focus:border-[#8C6D4F] focus:outline-none focus:ring-2 focus:ring-[#8C6D4F]/20 disabled:bg-[#F2ECE4] disabled:cursor-not-allowed",
+            error &&
+              "border-[#A83232] focus:border-[#A83232] focus:ring-[#A83232]/20",
             className
           )}
           {...props}
         />
         {helperText && !error && (
-          <span className="text-sm text-[#6B7280]">{helperText}</span>
+          <span className="text-sm text-[#6B625B]">{helperText}</span>
         )}
         {error && (
-          <span className="text-sm font-medium text-[#C2783B]">{error}</span>
+          <span className="text-sm font-medium text-[#A83232]">{error}</span>
         )}
       </div>
     );

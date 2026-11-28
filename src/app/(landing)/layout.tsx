@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Leaf } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 export default function LandingLayout({
   children,
@@ -7,35 +7,41 @@ export default function LandingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
-      <header className="border-b border-[#E5E7EB] bg-[#FFFFFF]">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#231F1C]">
+      <header className="border-b border-[#E6DDD3] bg-[#FAF8F5]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-2 text-[#1B4D3E] font-bold text-xl"
+            className="flex items-center gap-2 text-[#231F1C] font-serif text-2xl font-medium tracking-tight"
           >
-            <Leaf className="w-6 h-6" />
+            <Sparkles className="w-5 h-5 text-[#8C6D4F]" />
             <span>Azitera</span>
           </Link>
 
-          <nav className="flex items-center gap-3 text-base font-medium">
+          <nav className="flex items-center gap-2 sm:gap-3 text-base font-medium">
             <Link
-              href="/book"
-              className="px-4 py-2 rounded-lg bg-[#1B4D3E] text-white hover:bg-[#153d31]"
+              href="/design-system"
+              className="px-3 py-2 rounded-full text-[#6B625B] hover:bg-[#F2ECE4] hover:text-[#231F1C] transition-colors"
             >
-              Booking Jadwal
+              Design System
             </Link>
             <Link
               href="/book/status"
-              className="px-3 py-2 rounded-lg text-[#1B4D3E] hover:bg-[#F5F6F0]"
+              className="px-3 py-2 rounded-full text-[#231F1C] hover:bg-[#F2ECE4] transition-colors"
             >
               Cek Status
             </Link>
             <Link
               href="/admin"
-              className="px-3 py-2 rounded-lg text-[#6B7280] hover:bg-[#F5F6F0]"
+              className="px-3 py-2 rounded-full text-[#6B625B] hover:bg-[#F2ECE4] transition-colors"
             >
               Admin
+            </Link>
+            <Link
+              href="/book"
+              className="px-5 py-2.5 rounded-full bg-[#8C6D4F] text-white hover:bg-[#73573D] transition-colors"
+            >
+              Booking Jadwal
             </Link>
           </nav>
         </div>
@@ -45,10 +51,10 @@ export default function LandingLayout({
         {children}
       </main>
 
-      <footer className="border-t border-[#E5E7EB] bg-[#F5F6F0] py-6">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-base text-[#6B7280]">
+      <footer className="border-t border-[#E6DDD3] bg-[#F2ECE4] py-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-base text-[#6B625B]">
           <span>© {new Date().getFullYear()} Azitera — Layanan Terapi & Bekam Alami</span>
-          <span>Route Group: (landing)</span>
+          <span>Warm Earthy Wellness Design System</span>
         </div>
       </footer>
     </div>
