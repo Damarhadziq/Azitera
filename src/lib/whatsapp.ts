@@ -16,6 +16,17 @@ export function normalizeWhatsappNumber(phone: string): string {
 }
 
 /**
+ * Membuat link WhatsApp konsultasi / pertanyaan umum dari Landing Page
+ */
+export function generateGeneralInquiryWaUrl(
+  customMessage: string = "Assalamu'alaikum Bapak Aziz / Admin Azitera, saya ingin bertanya mengenai layanan terapi dan jadwal bekam yang tersedia.",
+  therapistPhone: string = DEFAULT_THERAPIST_WA
+): string {
+  const targetPhone = normalizeWhatsappNumber(therapistPhone);
+  return `https://wa.me/${targetPhone}?text=${encodeURIComponent(customMessage)}`;
+}
+
+/**
  * Membuat link WhatsApp konfirmasi booking otomatis ke nomor terapis Azitera
  */
 export function generateBookingConfirmationWaUrl(

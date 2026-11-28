@@ -91,7 +91,7 @@ const SEMANTIC_COLORS = [
 
 export default function DesignSystemPage() {
   return (
-    <div className="flex flex-col gap-10 pb-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col gap-10 pb-16">
       {/* Header Banner */}
       <Card variant="sand" className="p-6 sm:p-8">
         <div className="flex flex-col gap-3">
